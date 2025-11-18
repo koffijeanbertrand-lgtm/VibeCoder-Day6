@@ -1,5 +1,5 @@
 document.getElementById("btn").addEventListener("click", async () => {
-    const url = "https://restcountries.com/v3.1/name/Côte d'Ivoire";
+    const url = "https://restcountries.com/v3.1/name/Canada";
 
     try {
         const response = await fetch(url);
@@ -13,8 +13,9 @@ document.getElementById("btn").addEventListener("click", async () => {
         // Show specific information
         document.getElementById("result").textContent +=
             "\n\nNom: " + data[0].name.common +
-            "\nContinent: " + data[0].continents[0] +
-            "\nPopulation: " + data[0].population;
+            "\nCapitale: " + data[0].capital[0] +
+            "\nRégion: " + data[0].region +
+            "\nSymbole du drapeau (emoji): " + data[0].flag;
 
     } catch (error) {
         document.getElementById("result").textContent =
